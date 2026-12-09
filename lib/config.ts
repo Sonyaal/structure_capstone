@@ -20,4 +20,5 @@ export const defaultConfig = (): PipelineConfig => ({
   verify: (process.env.STRUCTURE_VERIFY as "on" | "off") || "off",
   promptVersion: process.env.STRUCTURE_PROMPT || "v1",
   topK: Number(process.env.STRUCTURE_TOPK || 4),
+  merge: (process.env.STRUCTURE_MERGE as "capped" | "perquery") || "capped",
 });

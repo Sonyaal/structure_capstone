@@ -5,6 +5,7 @@ export interface PipelineConfig {
   verify: "on" | "off";       // evidence verification stage
   promptVersion: string;      // lets experiments swap prompt variants without losing the old one
   topK: number;
+  merge: "capped" | "perquery"; // capped: dedup + slice(14); perquery: keep every top-k hit
 }
 
 export interface Provision {

@@ -69,7 +69,10 @@ export async function runPipeline(bytes: Uint8Array, filename: string, cfg: Pipe
           const p = ref.current ? findProvision(ref.current) : null;
           if (p && !byId.has(p.id)) byId.set(p.id, { ...p, retrieval_score: 99, retrieved_for: `document reference ${ref.ref}${ref.superseded ? " (superseded)" : ""}` });
         }
-        return [...byId.values()].sort((a, b) => b.retrieval_score - a.retrieval_score).slice(0, 14);
+        const sorted = [...byId.values()].sort((a, b) => b.retrieval_score - a.retrieval_score);
+        // perquery: keep every provision that ranked in any query's top-k (no global cap)
+        // capped (default): dedup + slice to 14
+        return cfg.merge === "perquery" ? sorted : sorted.slice(0, 14);
       }, o => `${o.length} provisions: ${o.map(p => p.id).join(", ")}`);
     }
 
