@@ -1,6 +1,7 @@
 node_modules
 .next
 .env*
+!.env.example
 runs/*.json
 !runs/.gitkeep
 next-env.d.ts
