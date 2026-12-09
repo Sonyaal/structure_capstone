@@ -1,0 +1,104 @@
+
+> structure-permit-copilot@0.1.0 test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: extraction: every text PDF yields its key values; scanned PDF fails cleanly
+ok 1 - extraction: every text PDF yields its key values; scanned PDF fails cleanly
+  ---
+  duration_ms: 891.79927
+  type: 'test'
+  ...
+# Subtest: extraction: corrupted bytes are reported, not thrown
+ok 2 - extraction: corrupted bytes are reported, not thrown
+  ---
+  duration_ms: 1.917182
+  type: 'test'
+  ...
+# Subtest: retrieval: element queries hit the right provision in top 4
+ok 3 - retrieval: element queries hit the right provision in top 4
+  ---
+  duration_ms: 1.114515
+  type: 'test'
+  ...
+# Subtest: retrieval: superseded references in the document map to current sections
+ok 4 - retrieval: superseded references in the document map to current sections
+  ---
+  duration_ms: 0.838323
+  type: 'test'
+  ...
+# Subtest: measures: feet-inches, fractions, slopes
+ok 5 - measures: feet-inches, fractions, slopes
+  ---
+  duration_ms: 0.649381
+  type: 'test'
+  ...
+# Subtest: verifier: keeps a real violation
+ok 6 - verifier: keeps a real violation
+  ---
+  duration_ms: 0.675726
+  type: 'test'
+  ...
+# Subtest: verifier: rejects a boundary value that actually complies (false positive)
+ok 7 - verifier: rejects a boundary value that actually complies (false positive)
+  ---
+  duration_ms: 0.272847
+  type: 'test'
+  ...
+# Subtest: verifier: rejects a quote that is not in the document (fabricated evidence)
+ok 8 - verifier: rejects a quote that is not in the document (fabricated evidence)
+  ---
+  duration_ms: 0.107092
+  type: 'test'
+  ...
+# Subtest: verifier: downgrades violations based on approximate values
+ok 9 - verifier: downgrades violations based on approximate values
+  ---
+  duration_ms: 0.171051
+  type: 'test'
+  ...
+# Subtest: verifier: remaps superseded citations
+ok 10 - verifier: remaps superseded citations
+  ---
+  duration_ms: 0.303595
+  type: 'test'
+  ...
+# Subtest: llm json parsing tolerates think blocks and fences
+ok 11 - llm json parsing tolerates think blocks and fences
+  ---
+  duration_ms: 0.244711
+  type: 'test'
+  ...
+# Subtest: scorer: pre-registered expectations
+ok 12 - scorer: pre-registered expectations
+  ---
+  duration_ms: 0.29905
+  type: 'test'
+  ...
+# Subtest: scanned PDF stops before any LLM call
+ok 13 - scanned PDF stops before any LLM call
+  ---
+  duration_ms: 758.746959
+  type: 'test'
+  ...
+# Subtest: non-permit classification stops after the facts stage
+ok 14 - non-permit classification stops after the facts stage
+  ---
+  duration_ms: 93.779014
+  type: 'test'
+  ...
+# Subtest: 429 is retried, invalid JSON gets one corrective retry, verifier runs
+ok 15 - 429 is retried, invalid JSON gets one corrective retry, verifier runs
+  ---
+  duration_ms: 2032.551964
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4237.177359
