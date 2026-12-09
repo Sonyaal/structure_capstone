@@ -1,0 +1,7 @@
+node_modules
+.next
+.env*
+runs/*.json
+!runs/.gitkeep
+next-env.d.ts
+*.tsbuildinfo
