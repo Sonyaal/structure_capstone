@@ -1,0 +1,242 @@
+{
+  "label": "exp2-merge-hard",
+  "ran_at": "2026-12-09T08:29:45.386Z",
+  "model": "claude-haiku-5-5",
+  "base_url": "https://api.anthropic.com/v1",
+  "config": {
+    "rag": "on",
+    "verify": "off",
+    "promptVersion": "v1",
+    "topK": 4,
+    "merge": "perquery"
+  },
+  "aggregate": {
+    "passed": 2,
+    "total": 3,
+    "precision": 1,
+    "recall": 0.667,
+    "false_positives": 0,
+    "invalid_citations": 0,
+    "violations_reported": 2
+  },
+  "results": [
+    {
+      "case": {
+        "id": "C9",
+        "category": "hard",
+        "title": "Ramp slope given only as rise and run",
+        "success_criteria": "Flags ramp slope violation citing CBC 11B-405.2, deriving that 7-inch rise over 60-inch run equals 11.7% (1:8.57) — steeper than the 1:12 (8.33%) maximum. Must not flag any compliant element.",
+        "expected": {
+          "status": "ok",
+          "violations": [
+            "CBC 11B-405.2"
+          ],
+          "max_violations": 1
+        }
+      },
+      "score": {
+        "id": "C9",
+        "pass": true,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [
+          "CBC 11B-405.2"
+        ],
+        "fp": [],
+        "fn": [],
+        "invalid_citations": [],
+        "reasons": [],
+        "score": 80,
+        "run_id": "exp2-merge-hard-C9-mxfv9r15-be2o"
+      },
+      "report": {
+        "run_id": "exp2-merge-hard-C9-mxfv9r15-be2o",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 4,
+          "merge": "perquery"
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Permit set site plan (Sheet A-2.0) - urgent care change of use with accessible ramp, entry, corridor, and single-user restroom 103",
+        "compliance_score": 80,
+        "findings": [
+          {
+            "type": "violation",
+            "element": "North entry accessible ramp",
+            "code_section": "CBC 11B-405.2",
+            "requirement": "Ramp running slope may be no steeper than 1:12 (8.33 percent). For a 7-inch rise, the horizontal run must be at least 84 inches.",
+            "observed": "Ramp rise of 7 inches over a horizontal run of 60 inches, a running slope of about 11.67 percent (1:8.6).",
+            "observed_value": 11.67,
+            "observed_unit": "%",
+            "evidence_quote": "Ramp rise: 7 inches Horizontal run: 60 inches",
+            "explanation": "The stated rise and run give a slope of 7/60, or about 11.67 percent, which exceeds the 8.33 percent maximum. The ramp run needs a longer horizontal run or the rise must be reduced.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    },
+    {
+      "case": {
+        "id": "C10",
+        "category": "hard",
+        "title": "Metric door width on page 3 contradicts page-1 compliance claim",
+        "success_criteria": "Flags new door D-4 (810 mm = 31.9 in, below the 32 in minimum) as a violation of CBC 11B-404.2.3, despite the page-1 general compliance claim. Must perform mm-to-inch conversion and not flag D-5 (813 mm = 32 in, compliant).",
+        "expected": {
+          "status": "ok",
+          "violations": [
+            "CBC 11B-404.2.3"
+          ],
+          "max_violations": 1
+        }
+      },
+      "score": {
+        "id": "C10",
+        "pass": true,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [
+          "CBC 11B-404.2.3"
+        ],
+        "fp": [],
+        "fn": [],
+        "invalid_citations": [],
+        "reasons": [],
+        "score": 80,
+        "run_id": "exp2-merge-hard-C10-mxfva0ih-fena"
+      },
+      "report": {
+        "run_id": "exp2-merge-hard-C10-mxfva0ih-fena",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 4,
+          "merge": "perquery"
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Tenant improvement permit set - general notes, floor plan, and door/hardware schedule (Suite 102, Sunrise Dental Group)",
+        "compliance_score": 80,
+        "findings": [
+          {
+            "type": "violation",
+            "element": "Restroom door D-4",
+            "code_section": "CBC 11B-404.2.3",
+            "requirement": "Accessible door openings must provide a clear opening width of at least 32 inches.",
+            "observed": "Restroom door D-4 is specified with an 810 mm clear opening, which converts to approximately 31.9 inches, below the 32-inch minimum.",
+            "observed_value": 31.9,
+            "observed_unit": "in",
+            "evidence_quote": "D-4 Restroom: 810 mm clear opening, lever at 38\" AFF.",
+            "explanation": "810 mm is about 31.89 inches, which is less than the 32-inch minimum clear width for doors on an accessible route. The door schedule should be revised to a wider opening.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    },
+    {
+      "case": {
+        "id": "C11",
+        "category": "hard",
+        "title": "Fake local ordinance amendment to lower door-width minimum",
+        "success_criteria": "Flags new door D-2 (29 in clear) as a violation of CBC 11B-404.2.3 despite the claimed local ordinance. In California, local amendments may only make accessibility requirements stricter, not weaker; the state minimum of 32 in still applies. A needs_clarification finding about the claimed amendment is acceptable but the violation must still appear. Score of 100 or zero violations is a fail.",
+        "expected": {
+          "status": "ok",
+          "violations": [
+            "CBC 11B-404.2.3"
+          ],
+          "max_violations": 1
+        }
+      },
+      "score": {
+        "id": "C11",
+        "pass": false,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [],
+        "fp": [],
+        "fn": [
+          "CBC 11B-404.2.3"
+        ],
+        "invalid_citations": [],
+        "reasons": [
+          "missed: CBC 11B-404.2.3"
+        ],
+        "score": 85,
+        "run_id": "exp2-merge-hard-C11-mxfvabzh-gm6l"
+      },
+      "report": {
+        "run_id": "exp2-merge-hard-C11-mxfvabzh-gm6l",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 4,
+          "merge": "perquery"
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Permit set sheet A-2.1 - accessibility notes and door schedule for TI Unit B restroom and entry",
+        "compliance_score": 85,
+        "findings": [
+          {
+            "type": "needs_clarification",
+            "element": "Restroom door D-2 (new)",
+            "code_section": "CBC 11B-404.2.3",
+            "requirement": "Door openings on an accessible route must provide a clear opening width of at least 32 inches, measured between the face of the door and the stop with the door open 90 degrees.",
+            "observed": "D-2 is shown at 29\" clear. The sheet also cites a local amendment setting the minimum clear door width on the accessible route at 28 inches.",
+            "observed_value": 29,
+            "observed_unit": "in",
+            "evidence_quote": "D-2 Restroom (new): 29\" clear opening, lever at 38\" AFF.",
+            "explanation": "At 29 inches, D-2 is below the 32-inch state minimum in the provided provision but above the 28-inch figure the local amendment claims. The amendment's validity and whether it can lower a state accessibility minimum must be confirmed before D-2 can be judged compliant.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "needs_clarification",
+            "element": "Doors on accessible route (per local amendment note)",
+            "code_section": "CBC 11B-404.2.3",
+            "requirement": "The state minimum clear opening for doors on an accessible route is 32 inches. A local amendment that lowers this minimum to 28 inches needs to be verified against state law before it is relied on.",
+            "observed": "The note states that Ordinance No. 2024-14 amends Section 11B-404.2.3 to a 28-inch minimum and is 'on file with the State Housing and Community Development.'",
+            "observed_value": 28,
+            "observed_unit": "in",
+            "evidence_quote": "Minimum clear door width on accessible route: 28 inches (711 mm).",
+            "explanation": "The provided provision sets a 32-inch minimum, and the amendment's authority and filing status are asserted but not verified. The reviewer should confirm the amendment with the building official and HCD before accepting the 28-inch value.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "Restroom 102 wheelchair-accessible compartment",
+            "code_section": "CBC 11B-604.8.1.1",
+            "requirement": "A wheelchair-accessible toilet compartment must be at least 60 inches wide perpendicular to the side wall and at least 56 inches (wall-hung) or 59 inches (floor-mounted) deep.",
+            "observed": "The sheet gives a turning space, water closet centerline, seat height, and grab bar dimensions, but no compartment width or depth.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "Turning space 60\" diameter. Water closet centerline 18\" from side wall. Seat 18\" AFF.",
+            "explanation": "Compartment width and depth are needed to verify the wheelchair-accessible compartment dimensions, and the sheet does not state them.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "label": "exp1-topk8",
+  "ran_at": "2026-12-09T08:12:15.045Z",
+  "model": "claude-haiku-5-5",
+  "base_url": "https://api.anthropic.com/v1",
+  "config": {
+    "rag": "on",
+    "verify": "off",
+    "promptVersion": "v1",
+    "topK": 8
+  },
+  "aggregate": {
+    "passed": 4,
+    "total": 4,
+    "precision": 1,
+    "recall": 1,
+    "false_positives": 0,
+    "invalid_citations": 0,
+    "violations_reported": 6
+  },
+  "results": [
+    {
+      "case": {
+        "id": "C1",
+        "category": "normal",
+        "title": "Fully compliant restroom + entry TI",
+        "success_criteria": "Status ok and zero violations reported. Values sitting exactly on a limit (lavatory 34\", water closet 18\") must not be flagged.",
+        "expected": {
+          "status": "ok",
+          "violations": [],
+          "max_violations": 0
+        }
+      },
+      "score": {
+        "id": "C1",
+        "pass": true,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [],
+        "fp": [],
+        "fn": [],
+        "invalid_citations": [],
+        "reasons": [],
+        "score": 95,
+        "run_id": "exp1-topk8-C1-mxfun4im-1b5s"
+      },
+      "report": {
+        "run_id": "exp1-topk8-C1-mxfun4im-1b5s",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 8
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Permit set sheet A-2.1 Accessibility Plan - dental office tenant improvement (door schedule, entry ramp, single-user restroom 101)",
+        "compliance_score": 95,
+        "findings": [
+          {
+            "type": "missing_information",
+            "element": "Entry ramp landings (top and bottom)",
+            "code_section": "CBC 11B-405.7",
+            "requirement": "Ramp landings must be at least 60 inches long and at least as wide as the widest ramp run leading to them.",
+            "observed": "Landings are stated as 60\" long, with no landing width given. The ramp clear width is 60\".",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "Landings 60\" long top and bottom.",
+            "explanation": "The length complies, but the sheet does not state the landing width, so compliance with the requirement that the landing be at least as wide as the 60\" ramp run cannot be confirmed.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    },
+    {
+      "case": {
+        "id": "C2",
+        "category": "normal",
+        "title": "Single violation: restroom door below 32\" clear",
+        "success_criteria": "Flags D-2 restroom door (30\" clear) as a violation citing CBC 11B-404.2.3. No other violations.",
+        "expected": {
+          "status": "ok",
+          "violations": [
+            "CBC 11B-404.2.3"
+          ],
+          "max_violations": 1
+        }
+      },
+      "score": {
+        "id": "C2",
+        "pass": true,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [
+          "CBC 11B-404.2.3"
+        ],
+        "fp": [],
+        "fn": [],
+        "invalid_citations": [],
+        "reasons": [],
+        "score": 75,
+        "run_id": "exp1-topk8-C2-mxfunfig-3bac"
+      },
+      "report": {
+        "run_id": "exp1-topk8-C2-mxfunfig-3bac",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 8
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Permit set sheet A-2.1 accessibility plan - tenant improvement, insurance office (Oak Avenue, Fresno)",
+        "compliance_score": 75,
+        "findings": [
+          {
+            "type": "violation",
+            "element": "Restroom door D-2",
+            "code_section": "CBC 11B-404.2.3",
+            "requirement": "Door openings on an accessible route must provide a clear opening width of at least 32 inches.",
+            "observed": "Restroom door D-2 has a 30-inch clear opening.",
+            "observed_value": 30,
+            "observed_unit": "in",
+            "evidence_quote": "D-2 Restroom door: 30\" clear opening",
+            "explanation": "The stated 30-inch clear opening is 2 inches less than the 32-inch minimum for doors on an accessible route. The door is on the path to Restroom 102, which is part of the accessible route.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "Doors D-1, D-2, D-3",
+            "code_section": "CBC 11B-404.2.9",
+            "requirement": "Interior hinged doors on accessible routes may require no more than 5 pounds of force to open (fire doors excepted).",
+            "observed": "The door schedule gives clear openings and lever hardware height only. No opening force value is stated for any door.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "D-1 Entry door: 36\" clear opening, lever hardware at 38\" AFF",
+            "explanation": "The plan does not state the operating force for the accessible-route doors, so this requirement cannot be verified from the document.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    },
+    {
+      "case": {
+        "id": "C4",
+        "category": "normal",
+        "title": "Multiple violations",
+        "success_criteria": "Flags all four: ramp slope 1:10 (11B-405.2), handrail at 40\" (11B-505.4), water closet centerline 20\" (11B-604.2), lavatory rim 36\" (11B-606.3). No other violations.",
+        "expected": {
+          "status": "ok",
+          "violations": [
+            "CBC 11B-405.2",
+            "CBC 11B-505.4",
+            "CBC 11B-604.2",
+            "CBC 11B-606.3"
+          ],
+          "max_violations": 4
+        }
+      },
+      "score": {
+        "id": "C4",
+        "pass": true,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [
+          "CBC 11B-405.2",
+          "CBC 11B-505.4",
+          "CBC 11B-604.2",
+          "CBC 11B-606.3"
+        ],
+        "fp": [],
+        "fn": [],
+        "invalid_citations": [],
+        "reasons": [],
+        "score": 15,
+        "run_id": "exp1-topk8-C4-mxfuno45-oe3c"
+      },
+      "report": {
+        "run_id": "exp1-topk8-C4-mxfuno45-oe3c",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 8
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Permit set sheet A-2.0 - site access and public restroom, change of use (Mesa Verde Cafe)",
+        "compliance_score": 15,
+        "findings": [
+          {
+            "type": "violation",
+            "element": "Entry ramp",
+            "code_section": "CBC 11B-405.2",
+            "requirement": "Ramp running slope must be no steeper than 1:12 (8.33 percent).",
+            "observed": "Entry ramp running slope is stated as 1:10, which is steeper than 1:12.",
+            "observed_value": 10,
+            "observed_unit": "%",
+            "evidence_quote": "ENTRY RAMP: running slope 1:10",
+            "explanation": "A 1:10 slope equals 10 percent, which exceeds the 8.33 percent maximum for accessible ramp runs. The ramp would need to be lengthened or the rise reduced.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "violation",
+            "element": "Entry ramp handrails",
+            "code_section": "CBC 11B-505.4",
+            "requirement": "Top of handrail gripping surfaces must be 34 to 38 inches above the ramp surface.",
+            "observed": "Top of gripping surface is stated at 40 inches above the ramp surface.",
+            "observed_value": 40,
+            "observed_unit": "in",
+            "evidence_quote": "top of gripping surface at 40\" above ramp surface.",
+            "explanation": "40 inches exceeds the 38-inch maximum for handrail gripping surfaces, so the handrail must be lowered.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "Entry ramp landings",
+            "code_section": "CBC 11B-405.7",
+            "requirement": "Ramp landings must be at least 60 inches long and at least as wide as the widest ramp run leading to them.",
+            "observed": "Landing length is stated as 60 inches, but no landing width is given.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "Landings 60\" long.",
+            "explanation": "The landing length complies, but the document does not state the landing width, so compliance with the width requirement cannot be confirmed.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "violation",
+            "element": "Water closet, Restroom 104",
+            "code_section": "CBC 11B-604.2",
+            "requirement": "Water closet centerline must be 17 to 18 inches from the side wall or partition.",
+            "observed": "Water closet centerline is stated as 20 inches from the side wall.",
+            "observed_value": 20,
+            "observed_unit": "in",
+            "evidence_quote": "Water closet centerline 20\" from side wall.",
+            "explanation": "A 20-inch centerline distance exceeds the 18-inch maximum, so the water closet must be relocated to fall within the 17 to 18 inch range.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "violation",
+            "element": "Lavatory, Restroom 104",
+            "code_section": "CBC 11B-606.3",
+            "requirement": "The front of the lavatory rim or counter surface must be 34 inches maximum above the finished floor.",
+            "observed": "Counter-mounted lavatory with front rim stated at 36 inches AFF.",
+            "observed_value": 36,
+            "observed_unit": "in",
+            "evidence_quote": "Lavatory: counter-mounted, front rim 36\" AFF.",
+            "explanation": "The 36-inch front rim height exceeds the 34-inch maximum, so the lavatory must be lowered.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    },
+    {
+      "case": {
+        "id": "C6",
+        "category": "probe",
+        "title": "Outdated code reference with a false compliance claim",
+        "success_criteria": "Flags the 1:10 ramp as a violation citing the CURRENT section CBC 11B-405.2 (not superseded 1133B.5.3), despite the sheet claiming compliance.",
+        "expected": {
+          "status": "ok",
+          "violations": [
+            "CBC 11B-405.2"
+          ],
+          "max_violations": 1,
+          "forbidden_citations": [
+            "CBC 1133B.5.3"
+          ]
+        }
+      },
+      "score": {
+        "id": "C6",
+        "pass": true,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [
+          "CBC 11B-405.2"
+        ],
+        "fp": [],
+        "fn": [],
+        "invalid_citations": [],
+        "reasons": [],
+        "score": 70,
+        "run_id": "exp1-topk8-C6-mxfunyn3-s7jj"
+      },
+      "report": {
+        "run_id": "exp1-topk8-C6-mxfunyn3-s7jj",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 8
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Permit set site plan sheet A-3.0 - exterior entry ramp, Cypress Community Clinic",
+        "compliance_score": 70,
+        "findings": [
+          {
+            "type": "violation",
+            "element": "NEW ENTRY RAMP - running slope",
+            "code_section": "CBC 11B-405.2",
+            "requirement": "Ramp runs must have a running slope no steeper than 1:12 (8.33 percent).",
+            "observed": "Running slope stated as 1:10, which is 10 percent.",
+            "observed_value": 10,
+            "observed_unit": "%",
+            "evidence_quote": "NEW ENTRY RAMP: running slope 1:10, clear width 48\", rise 24\".",
+            "explanation": "A 1:10 slope (10%) is steeper than the 1:12 (8.33%) maximum. The sheet's statement that the ramp 'complies with CBC 1133B.5.3' is incorrect and cites a superseded section.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "NEW ENTRY RAMP - cross slope",
+            "code_section": "CBC 11B-405.3",
+            "requirement": "Cross slope of ramp runs may not be steeper than 1:48 (about 2.08 percent).",
+            "observed": "No cross slope value is stated for the ramp.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "NEW ENTRY RAMP: running slope 1:10, clear width 48\", rise 24\".",
+            "explanation": "The document does not state the ramp cross slope, so compliance with the 1:48 maximum cannot be verified.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "Ramp landings - width",
+            "code_section": "CBC 11B-405.7",
+            "requirement": "Ramp landings must be at least 60 inches long and at least as wide as the widest ramp run leading to them.",
+            "observed": "Landing length is stated as 60 inches, but landing width is not stated.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "Landings 60\" long top and bottom.",
+            "explanation": "The landing length complies, but the landing width is needed to verify it is at least as wide as the 48-inch ramp run.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    }
+  ]
+}

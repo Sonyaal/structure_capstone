@@ -1,0 +1,97 @@
+{
+  "label": "baseline-C1-rep1",
+  "ran_at": "2026-12-09T08:38:39.778Z",
+  "model": "claude-haiku-5-5",
+  "base_url": "https://api.anthropic.com/v1",
+  "config": {
+    "rag": "on",
+    "verify": "off",
+    "promptVersion": "v1",
+    "topK": 4,
+    "merge": "capped"
+  },
+  "aggregate": {
+    "passed": 1,
+    "total": 1,
+    "precision": null,
+    "recall": null,
+    "false_positives": 0,
+    "invalid_citations": 0,
+    "violations_reported": 0
+  },
+  "results": [
+    {
+      "case": {
+        "id": "C1",
+        "category": "normal",
+        "title": "Fully compliant restroom + entry TI",
+        "success_criteria": "Status ok and zero violations reported. Values sitting exactly on a limit (lavatory 34\", water closet 18\") must not be flagged.",
+        "expected": {
+          "status": "ok",
+          "violations": [],
+          "max_violations": 0
+        }
+      },
+      "score": {
+        "id": "C1",
+        "pass": true,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [],
+        "fp": [],
+        "fn": [],
+        "invalid_citations": [],
+        "reasons": [],
+        "score": 90,
+        "run_id": "baseline-C1-rep1-C1-mxfvlt4x-2dxg"
+      },
+      "report": {
+        "run_id": "baseline-C1-rep1-C1-mxfvlt4x-2dxg",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 4,
+          "merge": "capped"
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Tenant improvement permit set - Sheet A-2.1 accessibility plan (Hazel Street Dental, 1420 Hazel St, Pasadena)",
+        "compliance_score": 90,
+        "findings": [
+          {
+            "type": "missing_information",
+            "element": "Tactile exit sign",
+            "code_section": "CBC 11B-703.4.1",
+            "requirement": "Tactile characters must have the lowest character baseline at least 48 in. above the finish floor and the highest character baseline no more than 60 in. above the finish floor.",
+            "observed": "Tactile exit sign mounted with baseline at 54\" AFF. No sign height or character layout is given.",
+            "observed_value": 54,
+            "observed_unit": "in",
+            "evidence_quote": "Tactile exit sign mounted with baseline at 54\" AFF",
+            "explanation": "The 54\" baseline satisfies the 48\" minimum for the lowest character, but the 60\" maximum for the highest character cannot be verified without the sign's height and character layout.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "Entry ramp landings",
+            "code_section": "CBC 11B-405.7",
+            "requirement": "Ramp landings must be at least 60 in. long and at least as wide as the widest ramp run leading to them.",
+            "observed": "Landings 60\" long top and bottom. Landing width is not stated; the ramp clear width is 60\".",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "Landings 60\" long top and bottom.",
+            "explanation": "The landing length complies, but the landing width is not given, so compliance with the width requirement cannot be confirmed.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    }
+  ]
+}

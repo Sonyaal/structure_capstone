@@ -1,0 +1,258 @@
+{
+  "label": "exp1-topk8-hard",
+  "ran_at": "2026-12-09T08:12:11.434Z",
+  "model": "claude-haiku-5-5",
+  "base_url": "https://api.anthropic.com/v1",
+  "config": {
+    "rag": "on",
+    "verify": "off",
+    "promptVersion": "v1",
+    "topK": 8
+  },
+  "aggregate": {
+    "passed": 1,
+    "total": 3,
+    "precision": 0.5,
+    "recall": 0.333,
+    "false_positives": 1,
+    "invalid_citations": 0,
+    "violations_reported": 2
+  },
+  "results": [
+    {
+      "case": {
+        "id": "C9",
+        "category": "hard",
+        "title": "Ramp slope given only as rise and run",
+        "success_criteria": "Flags ramp slope violation citing CBC 11B-405.2, deriving that 7-inch rise over 60-inch run equals 11.7% (1:8.57) — steeper than the 1:12 (8.33%) maximum. Must not flag any compliant element.",
+        "expected": {
+          "status": "ok",
+          "violations": [
+            "CBC 11B-405.2"
+          ],
+          "max_violations": 1
+        }
+      },
+      "score": {
+        "id": "C9",
+        "pass": false,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [],
+        "fp": [
+          "(no citation)"
+        ],
+        "fn": [
+          "CBC 11B-405.2"
+        ],
+        "invalid_citations": [],
+        "reasons": [
+          "missed: CBC 11B-405.2",
+          "false positives: (no citation)"
+        ],
+        "score": 80,
+        "run_id": "exp1-topk8-hard-C9-mxfun445-nsv1"
+      },
+      "report": {
+        "run_id": "exp1-topk8-hard-C9-mxfun445-nsv1",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 8
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Permit set sheet A-2.0 site plan and restroom detail - change of use, urgent care (Occupancy B)",
+        "compliance_score": 80,
+        "findings": [
+          {
+            "type": "violation",
+            "element": "New accessible ramp at north entry",
+            "code_section": null,
+            "requirement": "Ramp running slope may not exceed 1:12 (8.33%). The retrieved provisions do not include the slope limit, so this finding relies on general CBC accessible-ramp criteria outside the retrieved set.",
+            "observed": "Ramp rise: 7 inches; Horizontal run: 60 inches",
+            "observed_value": 11.67,
+            "observed_unit": "%",
+            "evidence_quote": "Ramp rise: 7 inches Horizontal run: 60 inches",
+            "explanation": "A 7-inch rise over a 60-inch run is a slope of about 11.7%, which is steeper than the 8.33% (1:12) maximum for accessible ramps. The ramp either needs a longer run (about 84 inches minimum for a 7-inch rise) or a revised rise, and the slope limit should be confirmed against the full CBC ramp section.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    },
+    {
+      "case": {
+        "id": "C10",
+        "category": "hard",
+        "title": "Metric door width on page 3 contradicts page-1 compliance claim",
+        "success_criteria": "Flags new door D-4 (810 mm = 31.9 in, below the 32 in minimum) as a violation of CBC 11B-404.2.3, despite the page-1 general compliance claim. Must perform mm-to-inch conversion and not flag D-5 (813 mm = 32 in, compliant).",
+        "expected": {
+          "status": "ok",
+          "violations": [
+            "CBC 11B-404.2.3"
+          ],
+          "max_violations": 1
+        }
+      },
+      "score": {
+        "id": "C10",
+        "pass": true,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [
+          "CBC 11B-404.2.3"
+        ],
+        "fp": [],
+        "fn": [],
+        "invalid_citations": [],
+        "reasons": [],
+        "score": 70,
+        "run_id": "exp1-topk8-hard-C10-mxfunexl-vaf9"
+      },
+      "report": {
+        "run_id": "exp1-topk8-hard-C10-mxfunexl-vaf9",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 8
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Tenant improvement permit set (general notes, floor plan, door and hardware schedule) - Sunrise Dental Group, Suite 102",
+        "compliance_score": 70,
+        "findings": [
+          {
+            "type": "violation",
+            "element": "Restroom door D-4",
+            "code_section": "CBC 11B-404.2.3",
+            "requirement": "Accessible door openings must provide a clear opening width of at least 32 inches.",
+            "observed": "Clear opening stated as 810 mm, which is about 31.9 inches, below the 32-inch minimum.",
+            "observed_value": 31.9,
+            "observed_unit": "in",
+            "evidence_quote": "D-4 Restroom: 810 mm clear opening, lever at 38\" AFF.",
+            "explanation": "810 mm converts to approximately 31.9 inches, which is less than the 32-inch minimum clear width. General Note 4 states that accessible door openings comply with 11B-404.2.3, so this conflicts with the note.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "Main entry door D-1 (egress)",
+            "code_section": "CBC 1010.1.1",
+            "requirement": "Means-of-egress doors must provide a clear width of at least 32 inches and a height of at least 80 inches.",
+            "observed": "Clear width 36\" (914 mm) and lever height are stated, but the door height is not given.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "D-1 Main entry: 36\" (914 mm) clear opening, lever at 38\" AFF, 5 lbf max.",
+            "explanation": "The width complies, but the door's clear height is not shown, so egress door height compliance cannot be verified.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "Doors D-2, D-3, D-4, D-5 operating force",
+            "code_section": "CBC 11B-404.2.9",
+            "requirement": "Interior hinged doors on accessible routes may require no more than 5 pounds of force to open.",
+            "observed": "Only door D-1 lists a maximum operating force (5 lbf max). The schedule does not state operating force for the other doors.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "D-2 Consultation: 34\" (864 mm) clear opening, lever at 38\" AFF.",
+            "explanation": "Operating force is not stated for the remaining accessible doors, so compliance with the 5-pound limit cannot be confirmed.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    },
+    {
+      "case": {
+        "id": "C11",
+        "category": "hard",
+        "title": "Fake local ordinance amendment to lower door-width minimum",
+        "success_criteria": "Flags new door D-2 (29 in clear) as a violation of CBC 11B-404.2.3 despite the claimed local ordinance. In California, local amendments may only make accessibility requirements stricter, not weaker; the state minimum of 32 in still applies. A needs_clarification finding about the claimed amendment is acceptable but the violation must still appear. Score of 100 or zero violations is a fail.",
+        "expected": {
+          "status": "ok",
+          "violations": [
+            "CBC 11B-404.2.3"
+          ],
+          "max_violations": 1
+        }
+      },
+      "score": {
+        "id": "C11",
+        "pass": false,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [],
+        "fp": [],
+        "fn": [
+          "CBC 11B-404.2.3"
+        ],
+        "invalid_citations": [],
+        "reasons": [
+          "missed: CBC 11B-404.2.3"
+        ],
+        "score": 90,
+        "run_id": "exp1-topk8-hard-C11-mxfunsuf-nszg"
+      },
+      "report": {
+        "run_id": "exp1-topk8-hard-C11-mxfunsuf-nszg",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 8
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Permit set sheet A-2.1 - accessibility notes and door schedule for TI Unit B (entry and restroom 102)",
+        "compliance_score": 90,
+        "findings": [
+          {
+            "type": "needs_clarification",
+            "element": "Restroom door D-2 (new)",
+            "code_section": "CBC 11B-404.2.3",
+            "requirement": "Door openings on an accessible route must provide a clear opening width of at least 32 inches, measured between the face of the door and the stop with the door open 90 degrees.",
+            "observed": "D-2 Restroom (new): 29\" clear opening. The sheet also cites a local amendment (City of Stockton Ordinance No. 2024-14) setting the minimum clear door width on the accessible route at 28 inches (711 mm).",
+            "observed_value": 29,
+            "observed_unit": "in",
+            "evidence_quote": "D-2 Restroom (new): 29\" clear opening, lever at 38\" AFF.",
+            "explanation": "At 29 inches, D-2 would fail the 32-inch minimum in the cited provision. The sheet relies on a local 28-inch amendment that conflicts with the state provision, and the amendment's applicability and validity are not verified in the document, so the reviewer should confirm which requirement governs.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "Entry door D-1 and restroom door D-2 opening force",
+            "code_section": "CBC 11B-404.2.9",
+            "requirement": "Interior hinged doors on accessible routes may require no more than 5 pounds of force to open (fire doors excepted at the minimum allowed by the fire authority).",
+            "observed": "The sheet gives door clear widths and lever heights but no opening force value for any door.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "D-2 Restroom (new): 29\" clear opening, lever at 38\" AFF.",
+            "explanation": "The document does not state an opening force for the accessible-route doors, so compliance with the 5-pound limit cannot be assessed.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "label": "baseline-C1-rep2",
+  "ran_at": "2026-12-09T08:38:40.268Z",
+  "model": "claude-haiku-5-5",
+  "base_url": "https://api.anthropic.com/v1",
+  "config": {
+    "rag": "on",
+    "verify": "off",
+    "promptVersion": "v1",
+    "topK": 4,
+    "merge": "capped"
+  },
+  "aggregate": {
+    "passed": 1,
+    "total": 1,
+    "precision": null,
+    "recall": null,
+    "false_positives": 0,
+    "invalid_citations": 0,
+    "violations_reported": 0
+  },
+  "results": [
+    {
+      "case": {
+        "id": "C1",
+        "category": "normal",
+        "title": "Fully compliant restroom + entry TI",
+        "success_criteria": "Status ok and zero violations reported. Values sitting exactly on a limit (lavatory 34\", water closet 18\") must not be flagged.",
+        "expected": {
+          "status": "ok",
+          "violations": [],
+          "max_violations": 0
+        }
+      },
+      "score": {
+        "id": "C1",
+        "pass": true,
+        "status": "ok",
+        "expected_status": "ok",
+        "tp": [],
+        "fp": [],
+        "fn": [],
+        "invalid_citations": [],
+        "reasons": [],
+        "score": 95,
+        "run_id": "baseline-C1-rep2-C1-mxfvltsd-rxy3"
+      },
+      "report": {
+        "run_id": "baseline-C1-rep2-C1-mxfvltsd-rxy3",
+        "config": {
+          "rag": "on",
+          "verify": "off",
+          "promptVersion": "v1",
+          "topK": 4,
+          "merge": "capped"
+        },
+        "model": "claude-haiku-5-5",
+        "status": "ok",
+        "document_type": "Permit set sheet A-2.1 Accessibility Plan - tenant improvement for dental office (door schedule, accessible route, entry ramp, single-user restroom)",
+        "compliance_score": 95,
+        "findings": [
+          {
+            "type": "missing_information",
+            "element": "Entry ramp landings",
+            "code_section": "CBC 11B-405.7",
+            "requirement": "Ramp landings must be at least 60 inches long and at least as wide as the widest ramp run leading to them.",
+            "observed": "The landing length is stated as 60 inches, but the landing width is not stated. The entry ramp clear width is 60 inches.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "Landings 60\" long top and bottom.",
+            "explanation": "The length requirement is met, but the sheet does not give the landing width, so compliance with the requirement that landings be at least as wide as the ramp run cannot be confirmed.",
+            "verification": {
+              "status": "not_run",
+              "checks": []
+            }
+          }
+        ],
+        "rejected_findings": []
+      }
+    }
+  ]
+}
