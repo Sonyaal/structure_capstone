@@ -66,20 +66,20 @@ function ScoreRing({ score }: { score: number }) {
 // ─── Pipeline stepper ─────────────────────────────────────────────────────────
 function PipelineStepper({ active }: { active: number }) {
   return (
-    <div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
+    <div className="mt-4 rounded-xl border border-orange-100 bg-orange-50/60 p-4">
       <div className="flex items-center">
         {PIPELINE_STAGES.map((name, i) => (
           <div key={name} className="flex flex-1 items-center last:flex-none">
             <div className="flex flex-col items-center gap-1.5">
               <div className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-all duration-500
                 ${i < active  ? "bg-emerald-500 text-white shadow-sm shadow-emerald-200"
-                : i === active ? "bg-indigo-600 text-white shadow-sm shadow-indigo-300 scale-110"
+                : i === active ? "bg-orange-600 text-white shadow-sm shadow-orange-300 scale-110"
                 :                "bg-white text-slate-400 ring-1 ring-slate-200"}`}>
                 {i < active ? "✓" : i + 1}
               </div>
               <span className={`text-xs whitespace-nowrap transition-colors duration-300
                 ${i < active  ? "text-emerald-600 font-medium"
-                : i === active ? "text-indigo-600 font-semibold"
+                : i === active ? "text-orange-600 font-semibold"
                 :                "text-slate-400"}`}>
                 {name}
               </span>
@@ -161,13 +161,13 @@ function ProvisionsPanel({ provisions, findings }: { provisions: { id: string; t
       <button onClick={() => setOpen(o => !o)}
         className="flex w-full items-center justify-between px-5 py-3.5 text-left hover:bg-slate-50 transition-colors">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-6 w-6 items-center justify-center rounded bg-indigo-100">
-            <svg viewBox="0 0 16 16" fill="currentColor" className="h-3.5 w-3.5 text-indigo-600">
+          <div className="flex h-6 w-6 items-center justify-center rounded bg-orange-100">
+            <svg viewBox="0 0 16 16" fill="currentColor" className="h-3.5 w-3.5 text-orange-600">
               <path d="M5 4a1 1 0 011-1h4a1 1 0 110 2H6a1 1 0 01-1-1zM3 8a1 1 0 011-1h8a1 1 0 110 2H4a1 1 0 01-1-1zM4 12a1 1 0 100 2h8a1 1 0 100-2H4z"/>
             </svg>
           </div>
           <span className="text-sm font-semibold text-slate-800">Code provisions retrieved by RAG</span>
-          <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-600">{provisions.length}</span>
+          <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-600">{provisions.length}</span>
           {cited.size > 0 && <span className="text-xs text-slate-400">· {cited.size} cited</span>}
         </div>
         <span className={`text-slate-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}>▾</span>
@@ -179,15 +179,15 @@ function ProvisionsPanel({ provisions, findings }: { provisions: { id: string; t
               <div key={p.id} title={p.title}
                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-mono transition-colors
                   ${cited.has(p.id)
-                    ? "bg-indigo-600 text-white shadow-sm shadow-indigo-200"
+                    ? "bg-orange-600 text-white shadow-sm shadow-orange-200"
                     : "bg-slate-100 text-slate-500 hover:bg-slate-200"}`}>
-                {cited.has(p.id) && <span className="h-1.5 w-1.5 rounded-full bg-indigo-300 flex-shrink-0" />}
+                {cited.has(p.id) && <span className="h-1.5 w-1.5 rounded-full bg-orange-300 flex-shrink-0" />}
                 {p.id}
               </div>
             ))}
           </div>
           <p className="mt-3 text-xs text-slate-400">
-            <span className="inline-block h-2 w-2 rounded bg-indigo-600 mr-1 align-middle" />cited in a finding
+            <span className="inline-block h-2 w-2 rounded bg-orange-600 mr-1 align-middle" />cited in a finding
             <span className="inline-block h-2 w-2 rounded bg-slate-200 ml-3 mr-1 align-middle" />retrieved, not cited
           </p>
         </div>
@@ -249,12 +249,12 @@ export default function Home() {
   return (
     <div className="space-y-6">
       {/* Hero */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-8 py-10 text-white">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-orange-950 to-slate-900 px-8 py-10 text-white">
         <div className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "28px 28px" }} />
         <div className="relative">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs text-indigo-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-xs text-orange-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
             California 2022 CBC / CRC · AI-powered
           </div>
           <h1 className="text-3xl font-bold tracking-tight">Permit compliance review,<br/>before you submit.</h1>
@@ -271,22 +271,22 @@ export default function Home() {
           <div className="md:col-span-2">
             <label
               className={`relative flex h-full min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-all duration-200
-                ${dragOver  ? "scale-[1.02] border-indigo-400 bg-indigo-50"
-                : file      ? "border-indigo-300 bg-indigo-50/40"
+                ${dragOver  ? "scale-[1.02] border-orange-400 bg-orange-50"
+                : file      ? "border-orange-300 bg-orange-50/40"
                 :             "border-slate-200 hover:border-slate-300 hover:bg-slate-50"}`}
               onDragOver={e => { e.preventDefault(); setDragOver(true); }}
               onDragLeave={() => setDragOver(false)}
               onDrop={e => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files[0]; if (f) pickFile(f); }}>
               <input type="file" accept="application/pdf" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) pickFile(f); }} />
-              <div className={`mb-3 flex h-12 w-12 items-center justify-center rounded-full transition-colors ${file ? "bg-indigo-100" : "bg-slate-100"}`}>
+              <div className={`mb-3 flex h-12 w-12 items-center justify-center rounded-full transition-colors ${file ? "bg-orange-100" : "bg-slate-100"}`}>
                 {file
-                  ? <svg className="h-6 w-6 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  ? <svg className="h-6 w-6 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   : <svg className="h-6 w-6 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>}
               </div>
               {dragOver
-                ? <p className="font-semibold text-indigo-600">Drop it here</p>
+                ? <p className="font-semibold text-orange-600">Drop it here</p>
                 : file
-                ? <><p className="font-semibold text-indigo-700 text-sm break-all">{file.name}</p><p className="mt-1 text-xs text-slate-400">Click to change</p></>
+                ? <><p className="font-semibold text-orange-700 text-sm break-all">{file.name}</p><p className="mt-1 text-xs text-slate-400">Click to change</p></>
                 : <><p className="font-semibold text-slate-700">Drop a PDF here</p><p className="mt-1 text-xs text-slate-400">or click to browse</p></>}
             </label>
           </div>
@@ -303,8 +303,8 @@ export default function Home() {
                       title={s.title}
                       className={`rounded-full border px-2.5 py-0.5 text-xs transition-all hover:shadow-sm
                         ${file?.name === s.file
-                          ? "border-indigo-400 bg-indigo-500 font-semibold text-white shadow-sm shadow-indigo-200"
-                          : "border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600"}`}>
+                          ? "border-orange-400 bg-orange-500 font-semibold text-white shadow-sm shadow-orange-200"
+                          : "border-slate-200 bg-white text-slate-600 hover:border-orange-300 hover:text-orange-600"}`}>
                       {s.id}
                     </button>
                   ))}
@@ -338,7 +338,7 @@ export default function Home() {
 
         {/* Submit */}
         <button onClick={submit} disabled={!file || busy}
-          className="mt-5 w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40">
+          className="mt-5 w-full rounded-xl bg-orange-600 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-orange-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40">
           {busy ? "Reviewing…" : "Run Compliance Review"}
         </button>
 
@@ -400,7 +400,7 @@ function ReportSection({ report: r, sortedFindings, openFindings, onToggle }: {
         )}
         <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-400">
           <span>model <span className="font-mono">{r.model}</span> · rag={r.config.rag} · verify={r.config.verify} · prompt={r.config.promptVersion}</span>
-          <Link href={`/runs/${r.run_id}`} className="font-medium text-indigo-500 hover:text-indigo-700 transition-colors">
+          <Link href={`/runs/${r.run_id}`} className="font-medium text-orange-500 hover:text-orange-700 transition-colors">
             Open trace →
           </Link>
         </div>

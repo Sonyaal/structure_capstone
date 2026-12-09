@@ -34,7 +34,7 @@ export default function Runs() {
             {runs.map(r => (
               <tr key={r.run_id} className="hover:bg-slate-50 transition-colors">
                 <td className="px-4 py-3">
-                  <Link href={`/runs/${r.run_id}`} className="font-mono text-xs text-indigo-600 hover:text-indigo-800 hover:underline">
+                  <Link href={`/runs/${r.run_id}`} className="font-mono text-xs text-orange-600 hover:text-orange-800 hover:underline">
                     {r.run_id}
                   </Link>
                 </td>
