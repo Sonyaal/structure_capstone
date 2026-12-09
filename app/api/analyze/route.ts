@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { runPipeline } from "../../../lib/pipeline";
 import { defaultConfig } from "../../../lib/config";
-import type { PipelineConfig } from "../../../lib/types";
+import type { PipelineConfig, Provision } from "../../../lib/types";
+import type { StageRecord } from "../../../lib/trace";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -20,6 +21,13 @@ export async function POST(req: Request) {
     promptVersion: (form.get("prompt") as string) || base.promptVersion,
   };
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const { report } = await runPipeline(bytes, file.name, cfg, "ui");
-  return NextResponse.json(report);
+  const { report, trace } = await runPipeline(bytes, file.name, cfg, "ui");
+
+  // Pull the retrieved provisions from stage 3 so the UI can show the RAG step.
+  const retrieveStage = trace.stages.find((s: StageRecord) => s.name === "3_retrieve");
+  const provisions: Pick<Provision, "id" | "title">[] = retrieveStage
+    ? (retrieveStage.output as (Provision & { retrieval_score: number })[]).map(p => ({ id: p.id, title: p.title }))
+    : [];
+
+  return NextResponse.json({ ...report, provisions });
 }
