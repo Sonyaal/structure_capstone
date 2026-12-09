@@ -328,7 +328,7 @@ export default function Home() {
               <label key={label} className="flex flex-col gap-1">
                 <span className="text-xs text-slate-500">{label}</span>
                 <select value={val} onChange={e => set(e.target.value)}
-                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm">
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400">
                   {opts.map(o => <option key={o}>{o}</option>)}
                 </select>
               </label>
