@@ -23,10 +23,10 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
  *  - Unparseable JSON: one corrective retry, then give up and throw.
  */
 export async function chatJson<T>(stage: string, messages: Msg[], trace: Trace): Promise<T> {
-  const { baseUrl, apiKey, model } = llmEnv();
+  const { baseUrl, apiKey, model, jsonMode, temperature } = llmEnv();
   let msgs = [...messages];
   let jsonRetryUsed = false;
-  let useResponseFormat = true;
+  let useResponseFormat = jsonMode;
 
   for (let attempt = 1; attempt <= 4; attempt++) {
     const t0 = Date.now();
@@ -38,7 +38,7 @@ export async function chatJson<T>(stage: string, messages: Msg[], trace: Trace):
         body: JSON.stringify({
           model,
           messages: msgs,
-          temperature: 0,
+          ...(temperature === null ? {} : { temperature }),
           ...(useResponseFormat ? { response_format: { type: "json_object" } } : {}),
         }),
       });

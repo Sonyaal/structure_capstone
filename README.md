@@ -50,6 +50,7 @@ Pick **one** free LLM option for `.env.local`:
 |---|---|---|---|
 | Groq (recommended: fast, free tier) | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` | console.groq.com/keys |
 | Google Gemini (free tier) | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.5-flash` | aistudio.google.com/apikey |
+| Claude (paid, not free) | `https://api.anthropic.com/v1` | `claude-haiku-5-5`, plus `LLM_JSON_MODE=off` and `LLM_TEMPERATURE=omit` | console.anthropic.com |
 | Ollama (fully local) | `http://localhost:11434/v1` | `qwen3:4b` (run `ollama pull qwen3:4b`) | none |
 
 Use the **same model for the baseline, both experiments and the live demo**, so comparisons are fair. Write down the model name in the memo. Never commit `.env.local`.
