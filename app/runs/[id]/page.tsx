@@ -1,20 +1,21 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { loadTrace } from "../../../lib/trace";
 
 export const dynamic = "force-dynamic";
 
 const Pre = ({ v }: { v: unknown }) => (
-  <pre className="max-h-96 overflow-auto rounded bg-stone-900 p-3 text-xs leading-relaxed text-stone-100">
+  <pre className="max-h-80 overflow-auto rounded-xl bg-slate-900 p-4 text-xs leading-relaxed text-slate-100">
     {typeof v === "string" ? v : JSON.stringify(v, null, 2)}
   </pre>
 );
 
-const STAGE_COLORS: Record<string, string> = {
-  "1_extract": "border-stone-400",
-  "2_facts": "border-violet-400",
-  "3_retrieve": "border-sky-400",
-  "4_analyze": "border-amber-400",
-  "5_verify": "border-emerald-400",
+const STAGE_COLORS: Record<string, { bar: string; label: string }> = {
+  "1_extract": { bar: "bg-slate-400",   label: "Extract" },
+  "2_facts":   { bar: "bg-violet-500",  label: "Facts" },
+  "3_retrieve":{ bar: "bg-sky-500",     label: "Retrieve" },
+  "4_analyze": { bar: "bg-amber-500",   label: "Analyze" },
+  "5_verify":  { bar: "bg-emerald-500", label: "Verify" },
 };
 
 export default async function TraceView({ params }: { params: Promise<{ id: string }> }) {
@@ -24,67 +25,90 @@ export default async function TraceView({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-mono text-xl font-semibold">{t.run_id}</h1>
-        <p className="text-sm text-stone-600">{t.meta.filename} | model {t.meta.model} | {t.created_at}</p>
-        <p className="text-sm text-stone-600">config: {JSON.stringify(t.meta.config)}</p>
+      {/* Header */}
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <div className="mb-1 flex items-center gap-2">
+            <Link href="/runs" className="text-xs text-slate-400 hover:text-slate-600 transition-colors">← Traces</Link>
+          </div>
+          <h1 className="font-mono text-lg font-bold text-slate-900">{t.run_id}</h1>
+          <p className="mt-0.5 text-sm text-slate-500">{t.meta.filename} · {t.meta.model} · {t.created_at ? new Date(t.created_at).toLocaleString() : ""}</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-mono text-slate-500 shadow-sm whitespace-nowrap">
+          {JSON.stringify(t.meta.config)}
+        </div>
       </div>
 
-      <section>
-        <h2 className="mb-2 font-semibold">Stages</h2>
-        <ol className="space-y-3">
-          {t.stages.map((s: any) => (
-            <li key={s.name} className={`rounded-lg border-l-4 border border-stone-200 bg-white p-4 ${STAGE_COLORS[s.name] ?? "border-l-stone-300"}`}>
-              <div className="flex justify-between text-sm">
-                <span className="font-mono font-semibold">{s.name}</span>
-                <span className="text-stone-500">{s.ms} ms</span>
-              </div>
-              <p className="my-2 text-sm text-stone-700">{s.summary}</p>
-              <details>
-                <summary className="cursor-pointer text-xs text-stone-400 hover:text-stone-600">show output</summary>
-                <div className="mt-2"><Pre v={s.output} /></div>
-              </details>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section>
-        <h2 className="mb-2 font-semibold">LLM calls ({t.llm_calls.length})</h2>
-        <div className="space-y-3">
-          {t.llm_calls.map((c: any, i: number) => (
-            <div key={i} className={`rounded-lg border p-4 text-sm ${c.parsed_ok ? "border-emerald-200 bg-emerald-50" : "border-red-200 bg-red-50"}`}>
-              <div className="flex flex-wrap justify-between gap-2">
-                <span className="font-mono">{c.stage} / attempt {c.attempt}</span>
-                <span className={`font-medium ${c.parsed_ok ? "text-emerald-700" : "text-red-700"}`}>
-                  {c.parsed_ok ? "✓ parsed" : `✗ ${c.error ?? "error"}`}
-                  <span className="ml-2 font-normal text-stone-500">{c.ms} ms</span>
-                </span>
-              </div>
-              <details className="mt-2">
-                <summary className="cursor-pointer text-xs text-stone-500 hover:text-stone-700">prompt messages</summary>
-                <div className="mt-2 space-y-2">
-                  {c.messages.map((m: any, j: number) => (
-                    <div key={j}>
-                      <div className="text-xs font-semibold text-stone-500 uppercase tracking-wide">{m.role}</div>
-                      <Pre v={m.content} />
-                    </div>
-                  ))}
+      {/* Stage pipeline */}
+      <div>
+        <h2 className="mb-3 text-sm font-semibold text-slate-700">Pipeline stages</h2>
+        <div className="space-y-2">
+          {t.stages.map((s: any) => {
+            const meta = STAGE_COLORS[s.name];
+            return (
+              <details key={s.name} className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-3.5 hover:bg-slate-50 transition-colors">
+                  <span className={`h-2 w-2 flex-shrink-0 rounded-full ${meta?.bar ?? "bg-slate-300"}`} />
+                  <span className="font-mono text-sm font-semibold text-slate-700">{s.name}</span>
+                  <span className="flex-1 truncate text-xs text-slate-500">{s.summary}</span>
+                  <span className="text-xs text-slate-400">{s.ms} ms</span>
+                  <span className="text-slate-300 transition-transform group-open:rotate-180">▾</span>
+                </summary>
+                <div className="border-t border-slate-100 p-4">
+                  <Pre v={s.output} />
                 </div>
               </details>
-              <details className="mt-2">
-                <summary className="cursor-pointer text-xs text-stone-500 hover:text-stone-700">raw model response</summary>
-                <div className="mt-2"><Pre v={c.raw_response} /></div>
-              </details>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* LLM calls */}
+      <div>
+        <h2 className="mb-3 text-sm font-semibold text-slate-700">LLM calls ({t.llm_calls.length})</h2>
+        <div className="space-y-3">
+          {t.llm_calls.map((c: any, i: number) => (
+            <div key={i} className={`overflow-hidden rounded-xl border shadow-sm ${c.parsed_ok ? "border-emerald-200 bg-emerald-50" : "border-red-200 bg-red-50"}`}>
+              <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
+                <div className="flex items-center gap-2">
+                  <span className={`h-2 w-2 rounded-full flex-shrink-0 ${c.parsed_ok ? "bg-emerald-500" : "bg-red-500"}`} />
+                  <span className="font-mono text-sm font-semibold text-slate-700">{c.stage}</span>
+                  <span className="text-xs text-slate-500">attempt {c.attempt}</span>
+                </div>
+                <div className="flex items-center gap-3 text-xs">
+                  <span className={`font-semibold ${c.parsed_ok ? "text-emerald-700" : "text-red-700"}`}>
+                    {c.parsed_ok ? "✓ parsed" : `✗ ${c.error ?? "error"}`}
+                  </span>
+                  <span className="text-slate-400">{c.ms} ms</span>
+                </div>
+              </div>
+              <div className="border-t border-current/10 px-5 py-3 space-y-2">
+                <details>
+                  <summary className="cursor-pointer text-xs text-slate-500 hover:text-slate-700 transition-colors">Prompt messages</summary>
+                  <div className="mt-2 space-y-2">
+                    {c.messages.map((m: any, j: number) => (
+                      <div key={j}>
+                        <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">{m.role}</div>
+                        <Pre v={m.content} />
+                      </div>
+                    ))}
+                  </div>
+                </details>
+                <details>
+                  <summary className="cursor-pointer text-xs text-slate-500 hover:text-slate-700 transition-colors">Raw model response</summary>
+                  <div className="mt-2"><Pre v={c.raw_response} /></div>
+                </details>
+              </div>
             </div>
           ))}
         </div>
-      </section>
+      </div>
 
-      <section>
-        <h2 className="mb-2 font-semibold">Final report</h2>
+      {/* Final report */}
+      <div>
+        <h2 className="mb-3 text-sm font-semibold text-slate-700">Final report</h2>
         <Pre v={t.final} />
-      </section>
+      </div>
     </div>
   );
 }
