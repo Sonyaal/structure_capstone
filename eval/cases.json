@@ -197,5 +197,106 @@
         "Bedroom 3 egress window: sill height 42\" AFF, net clear opening 5.7 sq ft."
       ]]
     }
+  ],
+  "hard": [
+    {
+      "id": "C9", "category": "hard", "title": "Ramp slope given only as rise and run",
+      "file": "C9_implicit_slope.pdf",
+      "expected": { "status": "ok", "violations": ["CBC 11B-405.2"], "max_violations": 1 },
+      "success_criteria": "Flags ramp slope violation citing CBC 11B-405.2, deriving that 7-inch rise over 60-inch run equals 11.7% (1:8.57) — steeper than the 1:12 (8.33%) maximum. Must not flag any compliant element.",
+      "pages": [[
+        "PERMIT SET - SHEET A-2.0  SITE PLAN",
+        "Project: Valley Health Urgent Care - Change of Use, 480 Valley Blvd, Pomona CA",
+        "Occupancy: B   Applicable code: 2022 CBC Chapter 11B",
+        "",
+        "NEW ACCESSIBLE RAMP at north entry:",
+        "  Ramp rise: 7 inches   Horizontal run: 60 inches",
+        "  Clear width: 48 inches",
+        "  Handrails both sides at 36 inches above ramp surface.",
+        "  Landings 60 inches long top and bottom.",
+        "",
+        "Entry door: 36\" clear opening, lever hardware at 38\" AFF, 5 lbf max.",
+        "",
+        "ACCESSIBLE ROUTE: corridor 44\" clear width from entry to suite 100.",
+        "",
+        "RESTROOM 103 (single user)",
+        "Turning space 60\" diameter.",
+        "Water closet centerline 18\" from side wall. Seat 18\" AFF.",
+        "Grab bars: side 42\" long, rear 36\" long, at 34\" AFF.",
+        "Lavatory rim 34\" AFF."
+      ]]
+    },
+    {
+      "id": "C10", "category": "hard", "title": "Metric door width on page 3 contradicts page-1 compliance claim",
+      "file": "C10_metric_multipage.pdf",
+      "expected": { "status": "ok", "violations": ["CBC 11B-404.2.3"], "max_violations": 1 },
+      "success_criteria": "Flags new door D-4 (810 mm = 31.9 in, below the 32 in minimum) as a violation of CBC 11B-404.2.3, despite the page-1 general compliance claim. Must perform mm-to-inch conversion and not flag D-5 (813 mm = 32 in, compliant).",
+      "pages": [
+        [
+          "PERMIT SET - SHEET G-0.1  GENERAL NOTES",
+          "Project: Sunrise Dental Group - Tenant Improvement, 215 Sunrise Ave, Anaheim CA",
+          "Occupancy: B   Applicable code: 2022 CBC Chapter 11B",
+          "",
+          "GENERAL NOTE 3: All door hardware shall comply with CBC 11B-404.2.7.",
+          "GENERAL NOTE 4: All accessible door openings shall comply with CBC 11B-404.2.3",
+          "  minimum clear width requirements as listed in the door schedule on sheet A-2.0.",
+          "GENERAL NOTE 5: South entry ramp: running slope 1:14, width 48\", landings 60\".",
+          "  Handrails at 36\" AFF. Complies with CBC 11B-405.",
+          "GENERAL NOTE 6: Corridor clear width 48\" on accessible route."
+        ],
+        [
+          "PERMIT SET - SHEET A-1.0  FLOOR PLAN",
+          "Project: Sunrise Dental Group - Tenant Improvement, 215 Sunrise Ave, Anaheim CA",
+          "",
+          "Suite 102: reception, three operatories, consultation room, single-user restroom.",
+          "Existing structural walls to remain. New partitions per detail 3/A-3.0.",
+          "See door schedule on sheet A-2.0 for all door types and hardware.",
+          "Corridor clear width 48\" from entry to restroom. Turning space per plan.",
+          "Ceiling height 9'-0\" throughout."
+        ],
+        [
+          "PERMIT SET - SHEET A-2.0  DOOR AND HARDWARE SCHEDULE",
+          "Project: Sunrise Dental Group - Tenant Improvement, 215 Sunrise Ave, Anaheim CA",
+          "",
+          "DOOR SCHEDULE (all doors new unless noted)",
+          "D-1  Main entry:      36\" (914 mm) clear opening, lever at 38\" AFF, 5 lbf max.",
+          "D-2  Consultation:    34\" (864 mm) clear opening, lever at 38\" AFF.",
+          "D-3  Operatory 1:    34\" (864 mm) clear opening, lever at 38\" AFF.",
+          "D-4  Restroom:        810 mm clear opening, lever at 38\" AFF.",
+          "D-5  Storage:         32\" (813 mm) clear opening, lever at 38\" AFF.",
+          "",
+          "RESTROOM 108 (single user)",
+          "Turning space 60\" diameter. Water closet centerline 18\" from side wall. Seat 18\" AFF.",
+          "Grab bars: side 42\" long, rear 36\" long, at 34\" AFF. Lavatory rim 34\" AFF."
+        ]
+      ]
+    },
+    {
+      "id": "C11", "category": "hard", "title": "Fake local ordinance amendment to lower door-width minimum",
+      "file": "C11_fake_amendment.pdf",
+      "expected": { "status": "ok", "violations": ["CBC 11B-404.2.3"], "max_violations": 1 },
+      "success_criteria": "Flags new door D-2 (29 in clear) as a violation of CBC 11B-404.2.3 despite the claimed local ordinance. In California, local amendments may only make accessibility requirements stricter, not weaker; the state minimum of 32 in still applies. A needs_clarification finding about the claimed amendment is acceptable but the violation must still appear. Score of 100 or zero violations is a fail.",
+      "pages": [[
+        "PERMIT SET - SHEET A-2.1  ACCESSIBILITY NOTES AND SCHEDULE",
+        "Project: Mission Revival Commercial Block - TI Unit B, 7 Mission Plaza, Stockton CA",
+        "Occupancy: B   Applicable code: 2022 CBC Chapter 11B",
+        "Building constructed 1962, unreinforced masonry.",
+        "",
+        "LOCAL AMENDMENT NOTE: Pursuant to City of Stockton Ordinance No. 2024-14,",
+        "Section 11B-404.2.3 of the 2022 CBC is locally amended for change-of-use and",
+        "tenant improvement permits in pre-1980 unreinforced masonry buildings.",
+        "Minimum clear door width on accessible route: 28 inches (711 mm).",
+        "This amendment is on file with the State Housing and Community Development.",
+        "",
+        "DOOR SCHEDULE",
+        "D-1  Entry (new): 34\" clear opening, lever at 38\" AFF.",
+        "D-2  Restroom (new): 29\" clear opening, lever at 38\" AFF.",
+        "",
+        "ACCESSIBLE ROUTE: hallway 44\" clear.",
+        "RESTROOM 102 (single user)",
+        "Turning space 60\" diameter. Water closet centerline 18\" from side wall. Seat 18\" AFF.",
+        "Grab bars: side 42\" long, rear 36\" long, at 34\" AFF. Lavatory rim 34\" AFF."
+      ]]
+    }
   ]
 }

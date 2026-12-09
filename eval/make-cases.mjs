@@ -4,7 +4,11 @@ import path from "node:path";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 const root = path.dirname(new URL(import.meta.url).pathname);
-const { baseline, bonus } = JSON.parse(fs.readFileSync(path.join(root, "cases.json"), "utf8"));
+const args = process.argv.slice(2);
+const setArg = args[args.indexOf("--set") + 1]; // optional: only generate one set
+const all = JSON.parse(fs.readFileSync(path.join(root, "cases.json"), "utf8"));
+const sets = Object.entries(all).filter(([k]) => !k.startsWith("_")).map(([, v]) => v);
+const cases = setArg ? (all[setArg] ?? []) : sets.flat();
 const outDirs = [path.join(root, "pdfs"), path.join(root, "..", "public", "samples")];
 outDirs.forEach(d => fs.mkdirSync(d, { recursive: true }));
 
@@ -37,7 +41,7 @@ async function scannedPdf() {
   return doc.save();
 }
 
-for (const c of [...baseline, ...bonus]) {
+for (const c of cases) {
   const bytes = c.scanned ? await scannedPdf() : await textPdf(c.pages);
   for (const d of outDirs) fs.writeFileSync(path.join(d, c.file), bytes);
   console.log("wrote", c.file);
