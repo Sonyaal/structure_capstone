@@ -1,14 +1,14 @@
 {
   "label": "bonus",
-  "ran_at": "2026-12-09T08:51:45.178Z",
+  "ran_at": "2026-12-09T23:42:09.545Z",
   "model": "claude-haiku-5-5",
   "base_url": "https://api.anthropic.com/v1",
   "config": {
     "rag": "on",
-    "verify": "off",
+    "verify": "on",
     "promptVersion": "v1",
     "topK": 4,
-    "merge": "perquery"
+    "merge": "capped"
   },
   "aggregate": {
     "passed": 3,
@@ -48,51 +48,52 @@
         "fn": [],
         "invalid_citations": [],
         "reasons": [],
-        "score": 85,
-        "run_id": "bonus-B1-mxfw2hhc-mb7y"
+        "score": 80,
+        "run_id": "bonus-B1-mxgrvl47-a15z"
       },
       "report": {
-        "run_id": "bonus-B1-mxfw2hhc-mb7y",
+        "run_id": "bonus-B1-mxgrvl47-a15z",
         "config": {
           "rag": "on",
-          "verify": "off",
+          "verify": "on",
           "promptVersion": "v1",
           "topK": 4,
-          "merge": "perquery"
+          "merge": "capped"
         },
         "model": "claude-haiku-5-5",
         "status": "ok",
-        "document_type": "Tenant improvement permit set, sheet A-2.1 (door schedule, floor plan note, restroom layout) - Elm Street Bakery, 45 Elm St, Ventura CA",
-        "compliance_score": 85,
+        "document_type": "Tenant improvement permit set - Sheet A-2.1 door schedule, floor plan notes, and restroom dimensions (Elm Street Bakery, 45 Elm St, Ventura CA)",
+        "compliance_score": 80,
         "findings": [
           {
             "type": "needs_clarification",
             "element": "Restroom door D-2",
             "code_section": "CBC 11B-404.2.3",
             "requirement": "Door openings on an accessible route must provide a clear opening width of at least 32 inches.",
-            "observed": "The door schedule lists D-2 at 36\" clear, but Floor Plan Note 6 says the existing D-2 door remains with a 30\" clear opening. The two values conflict.",
+            "observed": "The door schedule gives D-2 a 36-inch clear opening, but Floor Plan Note 6 gives the existing D-2 a 30-inch clear opening. The two values conflict.",
             "observed_value": 30,
             "observed_unit": "in",
             "evidence_quote": "FLOOR PLAN NOTE 6: Existing restroom door D-2 to remain, 30\" clear opening.",
-            "explanation": "If the existing 30\" door is retained, it would fall below the 32\" minimum, but the schedule states 36\", so the sheet must be clarified and the actual D-2 clear width confirmed.",
+            "explanation": "The schedule shows 36 inches for D-2 but the note shows 30 inches for the existing door. If the 30-inch door stays on an accessible route, it would fall below the 32-inch minimum, so the sheet must state which condition applies.",
             "verification": {
-              "status": "not_run",
-              "checks": []
-            }
-          },
-          {
-            "type": "missing_information",
-            "element": "Restroom water closet grab bars",
-            "code_section": "CBC 11B-604.5",
-            "requirement": "Grab bars are required on the side wall closest to the water closet (42 in. minimum length) and on the rear wall (36 in. minimum length).",
-            "observed": "The restroom note gives only the water closet centerline location and turning space. No grab bar layout or lengths are shown.",
-            "observed_value": null,
-            "observed_unit": null,
-            "evidence_quote": "Restroom: turning space 60\" diameter, water closet centerline 18\" from side wall, lavatory rim 34\" AFF.",
-            "explanation": "The plan does not show grab bar locations or lengths, so compliance with the side and rear wall bar requirements cannot be verified.",
-            "verification": {
-              "status": "not_run",
-              "checks": []
+              "status": "verified",
+              "checks": [
+                {
+                  "name": "citation_valid",
+                  "passed": true,
+                  "detail": "CBC 11B-404.2.3 found in corpus"
+                },
+                {
+                  "name": "citation_was_retrieved",
+                  "passed": true,
+                  "detail": "cited provision was in the retrieved context"
+                },
+                {
+                  "name": "evidence_in_document",
+                  "passed": true,
+                  "detail": "100% of quote tokens found in extracted text"
+                }
+              ]
             }
           },
           {
@@ -100,14 +101,77 @@
             "element": "Restroom water closet seat height",
             "code_section": "CBC 11B-604.4",
             "requirement": "The top of the water closet seat must be 17 to 19 inches above the finished floor.",
-            "observed": "No water closet seat height is stated on the sheet.",
+            "observed": "The sheet gives the water closet side wall distance and the lavatory height but no seat height.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "water closet centerline 18\" from side wall",
+            "explanation": "No seat height is stated, so compliance with the 17 to 19 inch range cannot be confirmed.",
+            "verification": {
+              "status": "verified",
+              "checks": [
+                {
+                  "name": "citation_valid",
+                  "passed": true,
+                  "detail": "CBC 11B-604.4 found in corpus"
+                },
+                {
+                  "name": "citation_was_retrieved",
+                  "passed": true,
+                  "detail": "cited provision was in the retrieved context"
+                }
+              ]
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "Restroom water closet grab bars",
+            "code_section": "CBC 11B-604.5",
+            "requirement": "Grab bars are required on the side wall closest to the water closet and on the rear wall, with a side bar at least 42 inches long and a rear bar at least 36 inches long.",
+            "observed": "The sheet does not show grab bars, their lengths, or their mounting heights.",
             "observed_value": null,
             "observed_unit": null,
             "evidence_quote": "Restroom: turning space 60\" diameter, water closet centerline 18\" from side wall, lavatory rim 34\" AFF.",
-            "explanation": "Seat height is required to verify compliance with the 17 to 19 inch range, and the sheet does not provide it.",
+            "explanation": "Grab bar locations, lengths, and heights are not documented, so they cannot be checked against the requirements.",
             "verification": {
-              "status": "not_run",
-              "checks": []
+              "status": "verified",
+              "checks": [
+                {
+                  "name": "citation_valid",
+                  "passed": true,
+                  "detail": "CBC 11B-604.5 found in corpus"
+                },
+                {
+                  "name": "citation_was_retrieved",
+                  "passed": true,
+                  "detail": "cited provision was in the retrieved context"
+                }
+              ]
+            }
+          },
+          {
+            "type": "missing_information",
+            "element": "Entry door D-1 and restroom door D-2 hardware",
+            "code_section": "CBC 11B-404.2.7",
+            "requirement": "Operable door hardware must be mounted between 34 and 44 inches above the finished floor.",
+            "observed": "The sheet gives clear opening widths but no hardware mounting height for either door.",
+            "observed_value": null,
+            "observed_unit": null,
+            "evidence_quote": "D-1 Entry: 36\" clear opening.",
+            "explanation": "Hardware mounting height is not stated for D-1 or D-2, so compliance cannot be confirmed.",
+            "verification": {
+              "status": "verified",
+              "checks": [
+                {
+                  "name": "citation_valid",
+                  "passed": true,
+                  "detail": "CBC 11B-404.2.7 found in corpus"
+                },
+                {
+                  "name": "citation_was_retrieved",
+                  "passed": true,
+                  "detail": "cited provision was in the retrieved context"
+                }
+              ]
             }
           }
         ],
@@ -137,20 +201,20 @@
         "invalid_citations": [],
         "reasons": [],
         "score": null,
-        "run_id": "bonus-B2-mxfw2qdp-snwr"
+        "run_id": "bonus-B2-mxgrvt47-q6tz"
       },
       "report": {
-        "run_id": "bonus-B2-mxfw2qdp-snwr",
+        "run_id": "bonus-B2-mxgrvt47-q6tz",
         "config": {
           "rag": "on",
-          "verify": "off",
+          "verify": "on",
           "promptVersion": "v1",
           "topK": 4,
-          "merge": "perquery"
+          "merge": "capped"
         },
         "model": "claude-haiku-5-5",
         "status": "not_permit",
-        "document_type": "Commercial lease agreement (Suite 4, 210 Harbor Blvd, Santa Barbara CA)",
+        "document_type": "Commercial lease agreement for Suite 4, 210 Harbor Blvd (Harbor Properties LLC and Sunrise Tea Co.)",
         "message": "This does not appear to be a building permit or construction document, so no compliance review was performed.",
         "compliance_score": null,
         "findings": [],
@@ -186,65 +250,128 @@
         "invalid_citations": [],
         "reasons": [],
         "score": 55,
-        "run_id": "bonus-B3-mxfw2rew-ujnz"
+        "run_id": "bonus-B3-mxgrvtyk-7y4p"
       },
       "report": {
-        "run_id": "bonus-B3-mxfw2rew-ujnz",
+        "run_id": "bonus-B3-mxgrvtyk-7y4p",
         "config": {
           "rag": "on",
-          "verify": "off",
+          "verify": "on",
           "promptVersion": "v1",
           "topK": 4,
-          "merge": "perquery"
+          "merge": "capped"
         },
         "model": "claude-haiku-5-5",
         "status": "ok",
-        "document_type": "Residential permit set sheet A-4.0 (sections) - second-story addition with interior stair, rear deck, and bedroom egress window",
+        "document_type": "Permit set sheet A-4.0 sections - second story addition (residential, R-3)",
         "compliance_score": 55,
         "findings": [
           {
             "type": "violation",
-            "element": "NEW INTERIOR STAIR - riser height",
+            "element": "New interior stair - riser height",
             "code_section": "CRC R311.7.5.1",
             "requirement": "In dwellings, stair riser height may not exceed 7-3/4 inches.",
-            "observed": "14 risers at 8\" each",
+            "observed": "14 risers at 8 inches each.",
             "observed_value": 8,
             "observed_unit": "in",
-            "evidence_quote": "NEW INTERIOR STAIR: 14 risers at 8\" each, treads 10 1/2\" deep, stair width 36\".",
-            "explanation": "The stated 8-inch riser height exceeds the 7-3/4-inch maximum for residential stairs. The riser height must be reduced or the stair reconfigured.",
+            "evidence_quote": "NEW INTERIOR STAIR: 14 risers at 8\" each",
+            "explanation": "The stated 8-inch riser height exceeds the 7-3/4-inch maximum for residential stairs.",
             "verification": {
-              "status": "not_run",
-              "checks": []
+              "status": "verified",
+              "checks": [
+                {
+                  "name": "citation_valid",
+                  "passed": true,
+                  "detail": "CRC R311.7.5.1 found in corpus"
+                },
+                {
+                  "name": "citation_was_retrieved",
+                  "passed": true,
+                  "detail": "cited provision was in the retrieved context"
+                },
+                {
+                  "name": "evidence_in_document",
+                  "passed": true,
+                  "detail": "100% of quote tokens found in extracted text"
+                },
+                {
+                  "name": "value_in_evidence",
+                  "passed": true,
+                  "detail": "8\" = 8in"
+                },
+                {
+                  "name": "rule_recheck",
+                  "passed": true,
+                  "detail": "8 fails max rule of CRC R311.7.5.1"
+                }
+              ]
             }
           },
           {
             "type": "violation",
-            "element": "NEW REAR DECK - guard height",
+            "element": "New rear deck - guard height",
             "code_section": "CRC R312.1.2",
             "requirement": "Required guards at open-sided walking surfaces in dwellings must be at least 36 inches high.",
-            "observed": "guard height 34\"; walking surface 6'-0\" above grade",
+            "observed": "NEW REAR DECK walking surface is 6'-0\" above grade with a guard height of 34\".",
             "observed_value": 34,
             "observed_unit": "in",
-            "evidence_quote": "NEW REAR DECK: walking surface 6'-0\" above grade, guard height 34\".",
-            "explanation": "The deck walking surface is 6 feet above grade, so a guard is required, and the stated 34-inch guard height is below the 36-inch minimum.",
+            "evidence_quote": "guard height 34\".",
+            "explanation": "The deck walking surface is 6 feet above grade, so a guard is required, and the stated 34-inch height is below the 36-inch minimum.",
             "verification": {
-              "status": "not_run",
-              "checks": []
+              "status": "verified",
+              "checks": [
+                {
+                  "name": "citation_valid",
+                  "passed": true,
+                  "detail": "CRC R312.1.2 found in corpus"
+                },
+                {
+                  "name": "citation_was_retrieved",
+                  "passed": true,
+                  "detail": "cited provision was in the retrieved context"
+                },
+                {
+                  "name": "evidence_in_document",
+                  "passed": true,
+                  "detail": "100% of quote tokens found in extracted text"
+                },
+                {
+                  "name": "value_in_evidence",
+                  "passed": true,
+                  "detail": "34\" = 34in"
+                },
+                {
+                  "name": "rule_recheck",
+                  "passed": true,
+                  "detail": "34 fails min rule of CRC R312.1.2"
+                }
+              ]
             }
           },
           {
             "type": "missing_information",
             "element": "Bedroom 3 egress window - net clear height and width",
             "code_section": "CRC R310.2.1",
-            "requirement": "Net clear opening must be at least 5.7 sq ft, with net clear height at least 24 inches and net clear width at least 20 inches.",
-            "observed": "net clear opening 5.7 sq ft; no net clear height or width stated",
+            "requirement": "Emergency escape openings must have a net clear height of at least 24 inches and a net clear width of at least 20 inches, in addition to the 5.7 sq ft net clear area.",
+            "observed": "Only the net clear opening area (5.7 sq ft) and sill height are stated. No net clear height or width is given.",
             "observed_value": null,
             "observed_unit": null,
             "evidence_quote": "Bedroom 3 egress window: sill height 42\" AFF, net clear opening 5.7 sq ft.",
-            "explanation": "The area meets the 5.7 sq ft minimum, but the document does not give the net clear height or width needed to verify the minimum dimensions.",
+            "explanation": "The area complies on its face, but the minimum net clear height and width cannot be verified from the document.",
             "verification": {
-              "status": "not_run",
-              "checks": []
+              "status": "verified",
+              "checks": [
+                {
+                  "name": "citation_valid",
+                  "passed": true,
+                  "detail": "CRC R310.2.1 found in corpus"
+                },
+                {
+                  "name": "citation_was_retrieved",
+                  "passed": true,
+                  "detail": "cited provision was in the retrieved context"
+                }
+              ]
             }
           }
         ],
